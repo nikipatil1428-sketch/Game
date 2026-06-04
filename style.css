@@ -1,0 +1,231 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container, .game-container {
+    width: 100%;
+    max-width: 550px;
+}
+
+.card, .game-card {
+    background: rgba(15, 20, 35, 0.95);
+    backdrop-filter: blur(15px);
+    border-radius: 30px;
+    padding: 40px;
+    border: 1px solid rgba(78, 205, 196, 0.3);
+}
+
+h1, h2 {
+    text-align: center;
+    color: #4ecdc4;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #4ecdc4;
+}
+
+button, .reset-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #4ecdc4, #667eea);
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.error {
+    color: #ff6b6b;
+    text-align: center;
+    margin-top: 15px;
+}
+
+p {
+    text-align: center;
+    margin-top: 20px;
+    color: rgba(255,255,255,0.7);
+}
+
+a {
+    color: #4ecdc4;
+    text-decoration: none;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(78, 205, 196, 0.3);
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #4ecdc4, #667eea);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.label {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.6);
+    display: block;
+}
+
+.name {
+    font-weight: bold;
+    color: white;
+    font-size: 1rem;
+}
+
+.logout {
+    padding: 8px 20px;
+    background: rgba(255,107,107,0.8);
+    border-radius: 25px;
+    color: white;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: rgba(0,0,0,0.4);
+    border-radius: 15px;
+    padding: 12px;
+    text-align: center;
+}
+
+.stat-icon { font-size: 1.5rem; }
+.stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.6); }
+.stat-value { font-size: 1.3rem; font-weight: bold; color: #4ecdc4; }
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    border-radius: 25px;
+    margin-bottom: 20px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.cell:hover { background: rgba(255,255,255,0.2); transform: scale(1.02); }
+.cell.X { color: #4ecdc4; text-shadow: 0 0 10px #4ecdc4; }
+.cell.O { color: #ff6b6b; text-shadow: 0 0 10px #ff6b6b; }
+
+.status {
+    text-align: center;
+    padding: 12px;
+    background: rgba(0,0,0,0.3);
+    border-radius: 30px;
+    margin: 15px 0;
+    color: #4ecdc4;
+}
+
+.leaderboard {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(78, 205, 196, 0.3);
+}
+
+.leaderboard h3 { color: white; text-align: center; margin-bottom: 15px; }
+.leader-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    margin-bottom: 8px;
+    color: white;
+}
+
+@media (max-width: 550px) {
+    .cell { font-size: 2rem; }
+    .board { gap: 8px; padding: 15px; }
+    .stat-value { font-size: 1rem; }
+}
+
+.choice-panel {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.choice-panel.hidden {
+    display: none;
+}
+
+.choice-btn {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 25px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    min-width: 120px;
+}
+
+.choice-btn.x {
+    background: linear-gradient(135deg, #4ecdc4, #1b998b);
+}
+
+.choice-btn.o {
+    background: linear-gradient(135deg, #ff6b6b, #ff9a8d);
+}
